@@ -1,0 +1,820 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import { motion } from "motion/react";
+import {
+  ArrowRight, ChevronRight, Cloud, Cpu, Gamepad2, Monitor,
+  Shield, Users, Zap, Code, Globe, Star, TrendingUp, CheckCircle2, Check,
+} from "lucide-react";
+
+const featuredProducts = [
+  {
+    name: "GagaOffice 365",
+    tagline: "Create. Collaborate. Get more done.",
+    desc: "Word, Excel, PowerPoint, Outlook and more — now powered by GagaAI.",
+    href: "/products/office",
+    icon: <Monitor className="w-8 h-8" />,
+    img: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600",
+    cta: "Get Office 365",
+    accent: "#00c23e",
+  },
+  {
+    name: "GagaCloud",
+    tagline: "The cloud you can trust.",
+    desc: "100+ cloud services. Enterprise-grade security. 99.99% uptime guarantee.",
+    href: "/products/cloud",
+    icon: <Cloud className="w-8 h-8" />,
+    img: "https://images.unsplash.com/photo-1667984390538-3dea7a3fe33d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600",
+    cta: "Start free trial",
+    accent: "#00b4d8",
+  },
+  {
+    name: "GagaGaming",
+    tagline: "Play anywhere. Win everywhere.",
+    desc: "Game Pass Ultimate, cloud gaming, and thousands of titles on console and PC.",
+    href: "/products/gaming",
+    icon: <Gamepad2 className="w-8 h-8" />,
+    img: "https://images.unsplash.com/photo-1619597455322-4fbbd820250a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600",
+    cta: "Join Game Pass",
+    accent: "#7fba00",
+  },
+  {
+    name: "Surface Pro 11",
+    tagline: "Power meets portability.",
+    desc: "The thinnest Surface ever. AI-powered performance with all-day battery life.",
+    href: "/products/surface",
+    icon: <Cpu className="w-8 h-8" />,
+    img: "https://images.unsplash.com/photo-1573164713988-8665fc963095?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600",
+    cta: "Shop Surface",
+    accent: "#0078d4",
+  },
+];
+
+const categoryGrid = [
+  { label: "Computers & Tablets", sub: "Surface lineup", href: "/store/computers", img: "https://images.unsplash.com/photo-1483058712412-4245e9b90334?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600" },
+  { label: "AI & Copilot", sub: "GagaAI Copilot", href: "/products/ai", img: "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600" },
+  { label: "Business Cloud", sub: "GagaCloud Platform", href: "/business/cloud", img: "https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600" },
+  { label: "Gaming", sub: "GagaGame Pass", href: "/products/gaming", img: "https://images.unsplash.com/photo-1626218174358-7769486c4b79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600" },
+];
+
+const stats = [
+  { value: "1B+", label: "Active users worldwide", icon: <Users className="w-5 h-5" /> },
+  { value: "200+", label: "Countries & regions", icon: <Globe className="w-5 h-5" /> },
+  { value: "60+", label: "Cloud data center regions", icon: <Cloud className="w-5 h-5" /> },
+  { value: "99.99%", label: "Uptime SLA guarantee", icon: <TrendingUp className="w-5 h-5" /> },
+];
+
+const trustedBy = ["Toyota", "NASA", "Coca-Cola", "Walmart", "Sony", "Samsung", "BP", "Boeing"];
+
+const whyGagaSpace = [
+  {
+    icon: <Shield className="w-5 h-5" />,
+    title: "Zero-Trust Security",
+    desc: "Built-in compliance tools, MFA, and enterprise threat protection at every layer.",
+    accentColor: "#00c23e",
+  },
+  {
+    icon: <Cloud className="w-5 h-5" />,
+    title: "Global Scale",
+    desc: "60+ data center regions, automatic scaling, and 99.99% SLA uptime.",
+    accentColor: "#00b4d8",
+  },
+  {
+    icon: <Cpu className="w-5 h-5" />,
+    title: "AI-First Platform",
+    desc: "GagaAI Copilot integrated into every product — from Office to developer tools.",
+    accentColor: "#a855f7",
+  },
+  {
+    icon: <Users className="w-5 h-5" />,
+    title: "Unified Collaboration",
+    desc: "GagaTeams, SharePoint, and GagaMeet connect every team, anywhere.",
+    accentColor: "#f59e0b",
+  },
+];
+
+const newsItems = [
+  {
+    tag: "AI",
+    title: "GagaAI Copilot reaches 100M users in record time",
+    date: "May 28, 2026",
+    img: "https://images.unsplash.com/photo-1674027444485-cec3da58eef4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400",
+    href: "/news/copilot-100m",
+  },
+  {
+    tag: "Cloud",
+    title: "GagaCloud launches 5 new AI-optimized regions in Asia Pacific",
+    date: "May 15, 2026",
+    img: "https://images.unsplash.com/photo-1667984390538-3dea7a3fe33d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400",
+    href: "/news/cloud-apac",
+  },
+  {
+    tag: "Gaming",
+    title: "Game Pass Ultimate hits 60M subscribers worldwide",
+    date: "May 3, 2026",
+    img: "https://images.unsplash.com/photo-1619597455322-4fbbd820250a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400",
+    href: "/news/gamepass-60m",
+  },
+];
+
+const ourApps = [
+  {
+    name: "GeGe Wallet",
+    category: "Finance",
+    badge: "Live",
+    desc: "Smart personal finance & budget tracker built for Bangladesh. Track spending, set budgets, and grow your savings — all in one place.",
+    href: "https://gege-wallet.firebaseapp.com/",
+    emoji: "💳",
+    bg: "linear-gradient(135deg, #0a4f1e 0%, #00c23e 100%)",
+  },
+  {
+    name: "GhumNai",
+    category: "Marketplace",
+    badge: "Live",
+    desc: "Night delivery marketplace for Dhaka. Order food, drinks & essentials from local sellers. Pin your location, get delivered in 20–40 min.",
+    href: "https://ghumnai.firebaseapp.com/",
+    emoji: "🌙",
+    bg: "linear-gradient(135deg, #0d1b3e 0%, #1e40af 100%)",
+  },
+  {
+    name: "Ouma Ge Org",
+    category: "Education & Business",
+    badge: "Live",
+    desc: "Global education & business consulting. CSC scholarships, China market entry, B2B trade facilitation — bridging Asia and the world.",
+    href: "https://oumage99.firebaseapp.com/",
+    emoji: "🎓",
+    bg: "linear-gradient(135deg, #3b0764 0%, #7c3aed 100%)",
+  },
+  {
+    name: "GagaChat",
+    category: "Messaging & AI",
+    badge: "Live",
+    desc: "Real-time AI-powered chat platform. Connect, collaborate, and converse with smart AI assistance built into every conversation.",
+    href: "https://gagachat-app.firebaseapp.com/",
+    emoji: "💬",
+    bg: "linear-gradient(135deg, #0c3547 0%, #0891b2 100%)",
+  },
+];
+
+const testimonials = [
+  {
+    quote: "GagaCloud cut our infrastructure costs by 40% while improving performance. The migration team was exceptional.",
+    author: "Priya Sharma",
+    role: "CTO, NovaTech Global",
+    rating: 5,
+    img: "https://images.unsplash.com/photo-1573164713988-8665fc963095?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=100",
+  },
+  {
+    quote: "GagaAI Copilot transformed our document workflows. Our team produces twice the output in half the time.",
+    author: "James Whitfield",
+    role: "VP Operations, Meridian Corp",
+    rating: 5,
+    img: "https://images.unsplash.com/photo-1556761175-b413da4baf72?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=100",
+  },
+  {
+    quote: "From GagaTeams to GagaCloud, everything integrates seamlessly. It's the only platform we need.",
+    author: "Aiko Tanaka",
+    role: "Head of IT, Horizon Logistics",
+    rating: 5,
+    img: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=100",
+  },
+];
+
+type PricingPlan = {
+  name: string;
+  price: { monthly: string; yearly: string };
+  desc: string;
+  features: string[];
+  cta: string;
+  popular: boolean;
+  style: "plain" | "highlighted" | "dark";
+};
+
+const pricingPlans: PricingPlan[] = [
+  {
+    name: "Personal",
+    price: { monthly: "Free", yearly: "Free" },
+    desc: "The essentials to get started with GagaSpace productivity.",
+    features: [
+      "GagaOffice basics (web only)",
+      "5 GB cloud storage",
+      "1 user account",
+      "GagaMail (15 GB mailbox)",
+      "Basic GagaAI access",
+    ],
+    cta: "Get started free",
+    popular: false,
+    style: "plain",
+  },
+  {
+    name: "GagaSpace 365",
+    price: { monthly: "$6.99/mo", yearly: "$5.59/mo" },
+    desc: "Full Office apps, 1 TB storage, and AI Copilot for individuals.",
+    features: [
+      "Full GagaOffice desktop apps",
+      "1 TB OneDrive storage",
+      "1 user account",
+      "GagaAI Copilot included",
+      "Advanced security & MFA",
+      "Premium GagaMail (100 GB)",
+    ],
+    cta: "Start 1-month free trial",
+    popular: false,
+    style: "highlighted",
+  },
+  {
+    name: "Business Premium",
+    price: { monthly: "$22/mo", yearly: "$17.60/mo" },
+    desc: "Everything in 365 plus enterprise-grade tools for your whole team.",
+    features: [
+      "All GagaSpace 365 features",
+      "Unlimited users",
+      "Advanced threat protection",
+      "GagaTeams Phone system",
+      "Compliance & audit tools",
+      "Priority 24/7 support",
+      "Endpoint device management",
+    ],
+    cta: "Contact sales",
+    popular: true,
+    style: "dark",
+  },
+];
+
+const tickerItems = [
+  "GagaAI Copilot — Now available in all GagaOffice apps",
+  "GagaCloud — $200 free credits for new users",
+  "Game Pass Ultimate — First month for $1",
+  "GagaOS 12 — Free upgrade available now",
+  "GagaSpace for Education — Free for qualifying institutions",
+  "Surface Pro 11 — Starting at $999",
+  "GagaTeams — Free for up to 300 users",
+];
+
+export default function HomePage() {
+  const [isYearly, setIsYearly] = useState(false);
+
+  // Duplicate ticker items for seamless loop
+  const allTickerItems = [...tickerItems, ...tickerItems];
+
+  return (
+    <div>
+      {/* Hero */}
+      <section className="relative overflow-hidden min-h-[560px] flex items-center">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#061a08] via-[#0a2e0e] to-[#041209]" />
+        <img
+          src="https://images.unsplash.com/photo-1674027444485-cec3da58eef4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1400"
+          alt="GagaAI Hero"
+          className="absolute inset-0 w-full h-full object-cover opacity-20"
+        />
+        <div className="absolute top-1/2 right-[10%] -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-[#00e534]/10 blur-[100px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#00e534]/30 to-transparent" />
+
+        <div className="relative max-w-[1400px] mx-auto px-4 py-24 md:py-32 grid md:grid-cols-2 gap-12 items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, ease: "easeOut" }}
+          >
+            <div className="inline-flex items-center gap-2 bg-[#00e534]/10 border border-[#00e534]/30 rounded-full px-3 py-1 text-xs font-semibold text-[#00e534] mb-5">
+              <Zap className="w-3 h-3" /> Now with GagaAI Copilot
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold text-white text-balance leading-[1.05] mb-5">
+              Technology that{" "}
+              <span className="bg-gradient-to-r from-[#00e534] to-[#7fba00] bg-clip-text text-transparent">
+                empowers everyone
+              </span>
+            </h1>
+            <p className="text-lg text-white/65 mb-8 max-w-md leading-relaxed">
+              GagaSpace builds AI, cloud, software, and hardware to help every person and organization on the planet achieve more.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link to="/products/ai" className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-white font-semibold rounded-sm hover:bg-primary/90 transition-all shadow-lg shadow-primary/30 cursor-pointer">
+                Explore GagaAI <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link to="/products" className="inline-flex items-center gap-2 px-7 py-3.5 bg-white/8 text-white font-medium rounded-sm hover:bg-white/15 transition-all border border-white/15 cursor-pointer">
+                All products
+              </Link>
+            </div>
+          </motion.div>
+
+          {/* Hero product cards */}
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
+            className="hidden md:grid grid-cols-2 gap-3"
+          >
+            {[
+              { name: "GagaCloud", icon: "☁️", desc: "60+ regions", color: "from-[#00b4d8]/20 to-[#0078d4]/20", border: "border-[#00b4d8]/30" },
+              { name: "GagaAI", icon: "🤖", desc: "1B+ users", color: "from-[#a855f7]/20 to-[#7928ca]/20", border: "border-[#a855f7]/30" },
+              { name: "GagaOffice", icon: "📄", desc: "365 days", color: "from-[#00c23e]/20 to-[#7fba00]/20", border: "border-[#00c23e]/30" },
+              { name: "GagaGaming", icon: "🎮", desc: "1500+ games", color: "from-[#f59e0b]/20 to-[#d97706]/20", border: "border-[#f59e0b]/30" },
+            ].map((item, i) => (
+              <motion.div
+                key={item.name}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 + i * 0.1 }}
+                className={`bg-gradient-to-br ${item.color} border ${item.border} rounded-sm p-5 backdrop-blur-sm`}
+              >
+                <div className="text-3xl mb-2">{item.icon}</div>
+                <p className="font-semibold text-white text-sm">{item.name}</p>
+                <p className="text-white/50 text-xs">{item.desc}</p>
+              </motion.div>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Ticker bar — animated marquee */}
+      <div className="bg-primary/10 border-y border-primary/20 py-2.5 overflow-hidden">
+        <motion.div
+          animate={{ x: ["0%", "-50%"] }}
+          transition={{ repeat: Infinity, duration: 35, ease: "linear" }}
+          className="flex gap-12 items-center whitespace-nowrap"
+        >
+          {allTickerItems.map((item, i) => (
+            <span key={i} className="flex items-center gap-2 shrink-0 text-xs font-medium text-primary px-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
+              {item}
+            </span>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Category Grid */}
+      <section className="max-w-[1400px] mx-auto px-4 py-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          {categoryGrid.map((cat, i) => (
+            <motion.div
+              key={cat.label}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+            >
+              <Link to={cat.href} className="group relative block overflow-hidden rounded-sm aspect-[4/3] cursor-pointer">
+                <img src={cat.img} alt={cat.label} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-300" />
+                <div className="absolute bottom-0 left-0 p-4">
+                  <p className="text-white/60 text-[10px] font-medium uppercase tracking-wider mb-0.5">{cat.sub}</p>
+                  <span className="text-white font-bold text-sm md:text-base">{cat.label}</span>
+                  <div className="flex items-center gap-1 mt-1.5 text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                    Shop now <ChevronRight className="w-3 h-3" />
+                  </div>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Products */}
+      <section className="max-w-[1400px] mx-auto px-4 py-4 pb-12">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-2xl font-bold">Featured products</h2>
+          <Link to="/products" className="text-sm text-primary hover:underline flex items-center gap-1">
+            View all <ChevronRight className="w-3 h-3" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {featuredProducts.map((product, i) => (
+            <motion.div
+              key={product.name}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 + i * 0.1, duration: 0.5 }}
+              className="bg-card border border-border rounded-sm overflow-hidden group hover:shadow-xl hover:shadow-primary/5 hover:-translate-y-1 transition-all duration-300"
+            >
+              <div className="aspect-[16/9] overflow-hidden relative">
+                <img src={product.img} alt={product.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              </div>
+              <div className="p-5">
+                <div className="w-8 h-8 rounded-sm flex items-center justify-center mb-3" style={{ background: `${product.accent}20`, color: product.accent }}>
+                  {product.icon}
+                </div>
+                <h3 className="font-bold text-base mb-1">{product.name}</h3>
+                <p className="text-xs font-medium mb-1" style={{ color: product.accent }}>{product.tagline}</p>
+                <p className="text-xs text-muted-foreground mb-4 line-clamp-2">{product.desc}</p>
+                <Link to={product.href} className="inline-flex items-center gap-1 text-sm text-primary hover:underline font-semibold cursor-pointer">
+                  {product.cta} <ChevronRight className="w-3 h-3" />
+                </Link>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* AI Banner — full bleed */}
+      <section className="max-w-[1400px] mx-auto px-4 pb-12">
+        <div className="relative rounded-sm overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#001a05] via-[#002e09] to-[#001a05]" />
+          <img
+            src="https://images.unsplash.com/photo-1674027444485-cec3da58eef4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1400"
+            alt="GagaAI"
+            className="absolute inset-0 w-full h-full object-cover opacity-20"
+          />
+          <div className="absolute right-0 top-0 w-1/2 h-full bg-gradient-to-l from-[#00e534]/5 to-transparent" />
+
+          <div className="relative z-10 p-10 md:p-16 flex flex-col md:flex-row items-center gap-10">
+            <div className="flex-1">
+              <div className="inline-flex items-center gap-2 bg-[#00e534]/10 border border-[#00e534]/20 rounded-full px-3 py-1 text-xs font-semibold text-[#00e534] mb-4">
+                <Zap className="w-3 h-3" /> GagaAI Copilot — Now Available
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold text-white text-balance mb-4 leading-tight">
+                Work smarter with AI built for everyone
+              </h2>
+              <p className="text-white/65 text-sm md:text-base max-w-lg mb-6 leading-relaxed">
+                GagaAI Copilot is your always-on assistant across Word, Teams, Outlook, and GagaCloud — turning ideas into action at the speed of thought.
+              </p>
+              <ul className="space-y-2 mb-8">
+                {["Integrated into every GagaSpace product", "Enterprise privacy — your data stays yours", "Natural language, no prompt engineering needed"].map((f) => (
+                  <li key={f} className="flex items-center gap-2 text-sm text-white/70">
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <Link to="/products/ai" className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-white font-semibold rounded-sm hover:bg-primary/90 transition-all shadow-lg shadow-primary/30 cursor-pointer">
+                Discover GagaAI <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.6 }}
+              className="hidden md:block w-80 h-56 rounded-sm overflow-hidden shadow-2xl border border-white/10"
+            >
+              <img
+                src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=600"
+                alt="AI Visual"
+                className="w-full h-full object-cover"
+              />
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why GagaSpace */}
+      <section className="bg-muted border-y border-border py-16">
+        <div className="max-w-[1400px] mx-auto px-4">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl font-bold mb-3">Why GagaSpace?</h2>
+            <p className="text-muted-foreground max-w-xl mx-auto text-sm">
+              Trusted by over 1 billion people and 200,000+ organizations worldwide.
+            </p>
+          </div>
+          {/* Fixed grid: explicit display grid to prevent whileInView layout collapse */}
+          <div
+            style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1.25rem" }}
+          >
+            {whyGagaSpace.map((item, i) => (
+              <motion.div
+                key={item.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                className="bg-background rounded-sm border border-border hover:border-primary/30 transition-colors overflow-hidden flex gap-0"
+              >
+                {/* Left accent strip */}
+                <div
+                  className="w-1 shrink-0 rounded-l-sm"
+                  style={{ background: `linear-gradient(to bottom, ${item.accentColor}, ${item.accentColor}66)` }}
+                />
+                <div className="p-6 flex-1">
+                  <div
+                    className="w-9 h-9 rounded-sm flex items-center justify-center mb-4 text-white"
+                    style={{ background: `${item.accentColor}22`, color: item.accentColor }}
+                  >
+                    {item.icon}
+                  </div>
+                  <h3 className="font-bold mb-2 text-sm">{item.title}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Stats */}
+      <section className="max-w-[1400px] mx-auto px-4 py-16">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+          {stats.map((stat, i) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+              className="text-center p-6 bg-card border border-border rounded-sm"
+            >
+              <div className="w-10 h-10 rounded-full bg-primary/10 text-primary flex items-center justify-center mx-auto mb-3">
+                {stat.icon}
+              </div>
+              <p className="text-4xl md:text-5xl font-bold text-primary mb-2">{stat.value}</p>
+              <p className="text-sm text-muted-foreground">{stat.label}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="bg-muted border-y border-border py-16">
+        <div className="max-w-[1400px] mx-auto px-4">
+          <h2 className="text-2xl font-bold mb-8 text-center">What our customers say</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {testimonials.map((t, i) => (
+              <motion.div
+                key={t.author}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ delay: i * 0.1, duration: 0.5 }}
+                className="bg-background border border-border rounded-sm p-6"
+              >
+                <div className="flex gap-0.5 mb-4">
+                  {Array.from({ length: t.rating }).map((_, s) => (
+                    <Star key={s} className="w-4 h-4 fill-primary text-primary" />
+                  ))}
+                </div>
+                <p className="text-sm text-muted-foreground italic mb-5 leading-relaxed">{`"${t.quote}"`}</p>
+                <div className="flex items-center gap-3">
+                  <img src={t.img} alt={t.author} className="w-10 h-10 rounded-full object-cover" />
+                  <div>
+                    <p className="font-semibold text-sm">{t.author}</p>
+                    <p className="text-xs text-muted-foreground">{t.role}</p>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Latest News */}
+      <section className="max-w-[1400px] mx-auto px-4 py-16">
+        <div className="flex items-center justify-between mb-8">
+          <h2 className="text-2xl font-bold">Latest news</h2>
+          <Link to="/news" className="text-sm text-primary hover:underline flex items-center gap-1">
+            All news <ChevronRight className="w-3 h-3" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {newsItems.map((item, i) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+            >
+              <Link to={item.href} className="group block border border-border rounded-sm overflow-hidden hover:shadow-md transition-shadow cursor-pointer">
+                <div className="aspect-[16/8] overflow-hidden">
+                  <img src={item.img} alt={item.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+                <div className="p-5">
+                  <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 px-2 py-0.5 rounded-sm mb-3">{item.tag}</span>
+                  <h3 className="font-semibold text-sm leading-snug mb-3 group-hover:text-primary transition-colors">{item.title}</h3>
+                  <p className="text-xs text-muted-foreground">{item.date}</p>
+                </div>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Trusted By */}
+      <section className="border-t border-border py-12 bg-muted">
+        <div className="max-w-[1400px] mx-auto px-4 text-center">
+          <p className="text-xs font-bold uppercase tracking-widest text-muted-foreground mb-8">Trusted by global leaders</p>
+          <div className="flex flex-wrap justify-center gap-x-12 gap-y-5">
+            {trustedBy.map((brand) => (
+              <span
+                key={brand}
+                className="text-2xl font-black text-muted-foreground/60 hover:text-foreground transition-colors cursor-default tracking-tight"
+              >
+                {brand}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Apps */}
+      <section className="max-w-[1400px] mx-auto px-4 py-16">
+        <div className="flex items-center justify-between mb-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-1">From our ecosystem</p>
+            <h2 className="text-2xl font-semibold">Apps built by us</h2>
+          </div>
+          <Link to="/apps" className="text-sm text-primary hover:underline flex items-center gap-1">
+            View all apps <ChevronRight className="w-3 h-3" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {ourApps.map((app, i) => (
+            <motion.a
+              key={app.name}
+              href={app.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+              className="group block border border-border rounded-sm overflow-hidden hover:shadow-lg transition-all cursor-pointer bg-card"
+            >
+              <div className="aspect-[16/8] overflow-hidden relative" style={{ background: app.bg }}>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-white/90 text-center px-6">
+                    <div className="text-4xl mb-2">{app.emoji}</div>
+                    <p className="text-xs font-bold uppercase tracking-widest opacity-70">{app.category}</p>
+                  </div>
+                </div>
+              </div>
+              <div className="p-5">
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <h3 className="font-semibold text-sm leading-snug group-hover:text-primary transition-colors">{app.name}</h3>
+                  <span className="shrink-0 text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 px-2 py-0.5 rounded-sm">{app.badge}</span>
+                </div>
+                <p className="text-xs text-muted-foreground leading-relaxed mb-4">{app.desc}</p>
+                <span className="inline-flex items-center gap-1 text-xs text-primary font-medium">
+                  Launch app <ArrowRight className="w-3 h-3" />
+                </span>
+              </div>
+            </motion.a>
+          ))}
+        </div>
+      </section>
+
+      {/* Pricing Section */}
+      <section className="bg-muted border-y border-border py-20">
+        <div className="max-w-[1400px] mx-auto px-4">
+          {/* Header */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
+          >
+            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-2">Flexible plans</p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-3">Simple, transparent pricing</h2>
+            <p className="text-muted-foreground max-w-lg mx-auto text-sm mb-8">
+              From individual creators to global enterprises — choose the plan that grows with you.
+            </p>
+            {/* Monthly / Yearly toggle */}
+            <div className="inline-flex items-center gap-3 bg-background border border-border rounded-full px-2 py-1.5">
+              <button
+                onClick={() => setIsYearly(false)}
+                className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all cursor-pointer ${!isYearly ? "bg-primary text-white shadow" : "text-muted-foreground hover:text-foreground"}`}
+              >
+                Monthly
+              </button>
+              <button
+                onClick={() => setIsYearly(true)}
+                className={`flex items-center gap-2 px-4 py-1.5 rounded-full text-sm font-medium transition-all cursor-pointer ${isYearly ? "bg-primary text-white shadow" : "text-muted-foreground hover:text-foreground"}`}
+              >
+                Yearly
+                <span className="text-[10px] font-bold bg-[#00c23e] text-white px-1.5 py-0.5 rounded-full">
+                  Save 20%
+                </span>
+              </button>
+            </div>
+          </motion.div>
+
+          {/* Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            {pricingPlans.map((plan, i) => {
+              const isDark = plan.style === "dark";
+              const isHighlighted = plan.style === "highlighted";
+              const price = isYearly ? plan.price.yearly : plan.price.monthly;
+
+              return (
+                <motion.div
+                  key={plan.name}
+                  initial={{ opacity: 0, y: 24 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ delay: i * 0.12, duration: 0.5 }}
+                  className={`relative rounded-sm flex flex-col overflow-hidden ${
+                    isDark
+                      ? "bg-gradient-to-br from-[#061205] via-[#0a2010] to-[#021504] border border-[#00c23e]/20 shadow-xl shadow-primary/10"
+                      : isHighlighted
+                      ? "bg-background border-2 border-primary shadow-lg shadow-primary/10"
+                      : "bg-background border border-border"
+                  }`}
+                >
+                  {/* Most Popular badge */}
+                  {plan.popular && (
+                    <div className="absolute top-4 right-4">
+                      <span className="text-[10px] font-bold uppercase tracking-widest bg-primary text-white px-2.5 py-1 rounded-full">
+                        Most Popular
+                      </span>
+                    </div>
+                  )}
+
+                  <div className="p-7 flex-1 flex flex-col">
+                    <h3 className={`font-bold text-lg mb-1 ${isDark ? "text-white" : "text-foreground"}`}>
+                      {plan.name}
+                    </h3>
+                    <p className={`text-xs mb-5 leading-relaxed ${isDark ? "text-white/60" : "text-muted-foreground"}`}>
+                      {plan.desc}
+                    </p>
+
+                    {/* Price */}
+                    <div className="mb-6">
+                      <span className={`text-4xl font-extrabold tracking-tight ${isDark ? "text-white" : isHighlighted ? "text-primary" : "text-foreground"}`}>
+                        {price === "Free" ? "Free" : price.split("/")[0]}
+                      </span>
+                      {price !== "Free" && (
+                        <span className={`text-sm ml-1 ${isDark ? "text-white/50" : "text-muted-foreground"}`}>
+                          /mo{isYearly ? " · billed annually" : ""}
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Features */}
+                    <ul className="space-y-3 mb-8 flex-1">
+                      {plan.features.map((f) => (
+                        <li key={f} className="flex items-start gap-2.5">
+                          <Check
+                            className="w-4 h-4 shrink-0 mt-0.5"
+                            style={{ color: isDark ? "#00c23e" : isHighlighted ? "hsl(var(--primary))" : "hsl(var(--primary))" }}
+                          />
+                          <span className={`text-xs leading-snug ${isDark ? "text-white/70" : "text-muted-foreground"}`}>
+                            {f}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    {/* CTA */}
+                    <Link
+                      to="/products/office"
+                      className={`w-full text-center py-3 rounded-sm text-sm font-semibold transition-all cursor-pointer ${
+                        isDark
+                          ? "bg-primary text-white hover:bg-primary/90 shadow-lg shadow-primary/30"
+                          : isHighlighted
+                          ? "bg-primary text-white hover:bg-primary/90"
+                          : "bg-foreground/5 text-foreground hover:bg-foreground/10 border border-border"
+                      }`}
+                    >
+                      {plan.cta}
+                    </Link>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+
+          {/* Fine print */}
+          <p className="text-center text-xs text-muted-foreground mt-8">
+            All plans include a 30-day money-back guarantee. No credit card required for free plan.
+          </p>
+        </div>
+      </section>
+
+      {/* CTA banner */}
+      <section className="relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#002206] via-[#003d0c] to-[#001a04]" />
+        <img
+          src="https://images.unsplash.com/photo-1667984390538-3dea7a3fe33d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1400"
+          alt="Cloud"
+          className="absolute inset-0 w-full h-full object-cover opacity-10"
+        />
+        <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+        <div className="relative max-w-[1400px] mx-auto px-4 py-20 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.7 }}
+          >
+            <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-3 py-1 text-xs font-semibold text-primary mb-6">
+              <Cloud className="w-3 h-3" /> GagaCloud — Free Tier
+            </div>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-5 text-balance leading-tight">
+              Start your cloud journey today
+            </h2>
+            <p className="text-white/60 max-w-lg mx-auto mb-8 text-base">
+              Get $200 in free GagaCloud credits and access 55+ services free for 12 months. No credit card required.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link to="/products/cloud" className="px-8 py-3.5 bg-primary text-white font-bold rounded-sm hover:bg-primary/90 transition-all shadow-lg shadow-primary/30 cursor-pointer">
+                Start free — $200 credit
+              </Link>
+              <Link to="/solutions" className="px-8 py-3.5 border border-white/20 text-white font-medium rounded-sm hover:bg-white/8 transition-colors cursor-pointer">
+                Talk to sales
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </div>
+  );
+}

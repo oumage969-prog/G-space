@@ -1,0 +1,173 @@
+import { Link } from "react-router-dom";
+import { motion } from "motion/react";
+import { ArrowRight, CheckCircle2, Gamepad2, Monitor, Trophy, Users, Zap } from "lucide-react";
+
+const gamingTiers = [
+  {
+    name: "Game Pass Standard",
+    price: "$9.99",
+    period: "/month",
+    desc: "Hundreds of high-quality games on console and PC.",
+    features: ["300+ games library", "New games on day one", "Member discounts", "Console + PC"],
+    cta: "Subscribe now",
+    href: "/signup/gamepass",
+    highlighted: false,
+  },
+  {
+    name: "Game Pass Ultimate",
+    price: "$19.99",
+    period: "/month",
+    desc: "All of Standard plus cloud gaming and GagaLive Gold.",
+    features: ["Everything in Standard", "Cloud gaming — 1500+ games", "GagaLive Gold included", "EA Play included", "Mobile gaming"],
+    cta: "Try 1 month free",
+    href: "/signup/ultimate",
+    highlighted: true,
+  },
+  {
+    name: "PC Game Pass",
+    price: "$11.99",
+    period: "/month",
+    desc: "PC-only game library for dedicated PC gamers.",
+    features: ["500+ PC games", "New games on day one", "GagaAI gaming features", "Member discounts"],
+    cta: "Get PC Game Pass",
+    href: "/signup/pc",
+    highlighted: false,
+  },
+];
+
+export default function GamingPage() {
+  return (
+    <div>
+      {/* Hero */}
+      <section className="relative bg-black py-28 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1619597455322-4fbbd820250a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1400"
+          alt="Gaming"
+          className="absolute inset-0 w-full h-full object-cover opacity-40"
+        />
+        <div className="relative max-w-[1400px] mx-auto px-4 text-white">
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="max-w-xl">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#107c41] mb-3">GagaGaming</p>
+            <h1 className="text-4xl md:text-6xl font-semibold text-balance mb-5 leading-tight">
+              Play more. Pay less.
+            </h1>
+            <p className="text-white/70 text-base md:text-lg mb-8">
+              Hundreds of games. Cloud gaming. GagaLive Gold. All in one Game Pass Ultimate subscription.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <Link to="/signup/ultimate" className="px-8 py-3 bg-[#107c41] text-white font-semibold rounded-sm hover:bg-[#107c41]/90 transition-colors cursor-pointer">
+                Try 1 month free
+              </Link>
+              <Link to="#plans" className="px-8 py-3 border border-white/30 text-white rounded-sm hover:bg-white/10 transition-colors cursor-pointer">
+                See all plans
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="max-w-[1400px] mx-auto px-4 py-16">
+        <h2 className="text-2xl font-semibold text-center mb-10">Why Game Pass?</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {[
+            { icon: <Gamepad2 className="w-6 h-6" />, title: "1500+ Games", desc: "Massive library spanning indie gems to AAA blockbusters." },
+            { icon: <Zap className="w-6 h-6" />, title: "Day One Releases", desc: "Play new GagaGame Studios titles the moment they launch." },
+            { icon: <Monitor className="w-6 h-6" />, title: "Cloud Gaming", desc: "Stream games directly to your phone, tablet, or browser." },
+            { icon: <Trophy className="w-6 h-6" />, title: "GagaLive Gold", desc: "Play online multiplayer and get free games every month." },
+          ].map((f, i) => (
+            <motion.div
+              key={f.title}
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08, duration: 0.4 }}
+              className="bg-card border border-border rounded-sm p-6 text-center"
+            >
+              <div className="w-10 h-10 rounded-sm bg-[#107c41]/10 text-[#107c41] flex items-center justify-center mx-auto mb-4">
+                {f.icon}
+              </div>
+              <h3 className="font-semibold mb-2">{f.title}</h3>
+              <p className="text-sm text-muted-foreground">{f.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Multiplayer image section */}
+      <section className="bg-muted py-16">
+        <div className="max-w-[1400px] mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+          <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+            <img
+              src="https://images.unsplash.com/photo-1626218174358-7769486c4b79?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=800"
+              alt="Gaming"
+              className="rounded-sm w-full object-cover shadow-xl"
+            />
+          </motion.div>
+          <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#107c41] mb-3">Cloud Gaming</p>
+            <h2 className="text-3xl font-semibold mb-4">Play anywhere — no console required</h2>
+            <p className="text-muted-foreground mb-6 text-sm leading-relaxed">
+              Stream 1500+ games directly to your phone, tablet, PC, or smart TV. No downloads, no installs — just pure gaming.
+            </p>
+            <ul className="space-y-3 mb-8">
+              {["Works on any device with a browser", "Up to 4K 60fps streaming", "Low latency with global edge servers", "Continue from where you left off"].map((f) => (
+                <li key={f} className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-[#107c41] shrink-0" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <Link to="/signup/ultimate" className="inline-flex items-center gap-2 px-6 py-3 bg-[#107c41] text-white font-medium rounded-sm hover:bg-[#107c41]/90 transition-colors cursor-pointer">
+              Start cloud gaming <ArrowRight className="w-4 h-4" />
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section id="plans" className="max-w-[1400px] mx-auto px-4 py-16">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl font-semibold mb-3">Choose your Game Pass</h2>
+          <p className="text-muted-foreground text-sm">First month free for new members. Cancel anytime.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {gamingTiers.map((tier, i) => (
+            <motion.div
+              key={tier.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+              className={`rounded-sm border p-6 flex flex-col ${tier.highlighted ? "border-[#107c41] shadow-lg ring-2 ring-[#107c41]/20" : "border-border"}`}
+            >
+              {tier.highlighted && (
+                <span className="text-xs font-bold uppercase tracking-wide text-white bg-[#107c41] px-2 py-0.5 rounded-sm self-start mb-3">Best value</span>
+              )}
+              <h3 className="text-xl font-semibold mb-1">{tier.name}</h3>
+              <div className="flex items-end gap-1 mb-1">
+                <span className="text-3xl font-bold">{tier.price}</span>
+                <span className="text-muted-foreground text-sm pb-1">{tier.period}</span>
+              </div>
+              <p className="text-sm text-muted-foreground mb-5">{tier.desc}</p>
+              <ul className="space-y-2 mb-8 flex-1">
+                {tier.features.map((f) => (
+                  <li key={f} className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-[#107c41] shrink-0" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                to={tier.href}
+                className={`text-center px-6 py-2.5 rounded-sm font-medium text-sm transition-colors cursor-pointer ${tier.highlighted ? "bg-[#107c41] text-white hover:bg-[#107c41]/90" : "border border-border hover:bg-accent"}`}
+              >
+                {tier.cta}
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

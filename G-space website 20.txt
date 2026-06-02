@@ -1,0 +1,191 @@
+import { Link } from "react-router-dom";
+import { motion } from "motion/react";
+import { ArrowRight, ChevronRight, Monitor, Cloud, Cpu, Gamepad2, Shield, Mail, Users, Code, Sparkles } from "lucide-react";
+
+const products = [
+  {
+    category: "Productivity",
+    tagline: "Do more, together",
+    color: "from-[#d83b01] to-[#ff6d1f]",
+    items: [
+      {
+        name: "GagaOffice 365",
+        desc: "Word, Excel, PowerPoint, Outlook and more — AI-powered for individuals and businesses.",
+        icon: <Monitor className="w-6 h-6" />,
+        href: "/products/office",
+        color: "text-[#d83b01]",
+        bg: "bg-[#d83b01]/10",
+        img: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400",
+      },
+      {
+        name: "GagaTeams",
+        desc: "Chat, video calls, file sharing and collaboration in one unified hub.",
+        icon: <Users className="w-6 h-6" />,
+        href: "/products/teams",
+        color: "text-[#6264a7]",
+        bg: "bg-[#6264a7]/10",
+        img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400",
+      },
+      {
+        name: "GagaMail",
+        desc: "Professional email with powerful calendar, contacts, and meeting scheduling.",
+        icon: <Mail className="w-6 h-6" />,
+        href: "/products/mail",
+        color: "text-[#0078d4]",
+        bg: "bg-[#0078d4]/10",
+        img: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400",
+      },
+    ],
+  },
+  {
+    category: "Cloud & AI",
+    tagline: "Scale without limits",
+    color: "from-[#0078d4] to-[#7928ca]",
+    items: [
+      {
+        name: "GagaCloud",
+        desc: "100+ services across compute, storage, networking, databases, analytics, and AI.",
+        icon: <Cloud className="w-6 h-6" />,
+        href: "/products/cloud",
+        color: "text-[#0078d4]",
+        bg: "bg-[#0078d4]/10",
+        img: "https://images.unsplash.com/photo-1667984390538-3dea7a3fe33d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400",
+      },
+      {
+        name: "GagaAI Copilot",
+        desc: "Your AI assistant integrated across all GagaSpace products. Ask anything, create anything.",
+        icon: <Cpu className="w-6 h-6" />,
+        href: "/products/ai",
+        color: "text-[#7928ca]",
+        bg: "bg-[#7928ca]/10",
+        img: "https://images.unsplash.com/photo-1674027444485-cec3da58eef4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400",
+      },
+      {
+        name: "GagaDev",
+        desc: "Developer tools, code repositories, CI/CD pipelines and cloud-native app platform.",
+        icon: <Code className="w-6 h-6" />,
+        href: "/products/dev",
+        color: "text-[#107c41]",
+        bg: "bg-[#107c41]/10",
+        img: "https://images.unsplash.com/photo-1556761175-4b46a572b786?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400",
+      },
+    ],
+  },
+  {
+    category: "Devices & Gaming",
+    tagline: "Power in every form",
+    color: "from-[#107c41] to-[#00c23e]",
+    items: [
+      {
+        name: "Surface Devices",
+        desc: "Surface Pro, Surface Laptop, Surface Studio — premium hardware engineered for performance.",
+        icon: <Monitor className="w-6 h-6" />,
+        href: "/products/surface",
+        color: "text-[#0078d4]",
+        bg: "bg-[#0078d4]/10",
+        img: "https://images.unsplash.com/photo-1573164713988-8665fc963095?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400",
+      },
+      {
+        name: "GagaGaming",
+        desc: "Game Pass Ultimate, cloud gaming, and the world's best gaming ecosystem.",
+        icon: <Gamepad2 className="w-6 h-6" />,
+        href: "/products/gaming",
+        color: "text-[#107c41]",
+        bg: "bg-[#107c41]/10",
+        img: "https://images.unsplash.com/photo-1619597455322-4fbbd820250a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400",
+      },
+      {
+        name: "GagaOS 12",
+        desc: "The most secure and productive operating system. Built for AI. Built for you.",
+        icon: <Shield className="w-6 h-6" />,
+        href: "/products/os",
+        color: "text-[#0050d8]",
+        bg: "bg-[#0050d8]/10",
+        img: "https://images.unsplash.com/photo-1483058712412-4245e9b90334?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=400",
+      },
+    ],
+  },
+];
+
+export default function ProductsPage() {
+  return (
+    <div>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#001a04] via-[#062b6e] to-[#1a0033] py-24">
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{ backgroundImage: "radial-gradient(circle at 15% 50%, #00c23e 0%, transparent 45%), radial-gradient(circle at 85% 30%, #7928ca 0%, transparent 45%), radial-gradient(circle at 55% 80%, #0078d4 0%, transparent 40%)" }}
+        />
+        <div className="relative max-w-[1400px] mx-auto px-4 text-center text-white">
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+            <div className="inline-flex items-center gap-2 bg-primary/15 border border-primary/30 rounded-full px-3 py-1 text-xs font-semibold text-primary mb-6">
+              <Sparkles className="w-3 h-3" /> Now AI-powered across the entire portfolio
+            </div>
+            <h1 className="text-4xl md:text-5xl font-semibold text-balance mb-5 leading-tight">
+              Everything you need to<br />build, create, and grow
+            </h1>
+            <p className="text-white/60 max-w-2xl mx-auto text-base md:text-lg">
+              From productivity to cloud infrastructure, from gaming to AI — one platform, unlimited possibilities.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Product sections */}
+      <div className="max-w-[1400px] mx-auto px-4 py-16">
+        {products.map((section, si) => (
+          <div key={section.category} className="mb-16">
+            <div className="flex items-center gap-4 mb-8">
+              <div>
+                <div className={`h-1 w-8 rounded-full bg-gradient-to-r ${section.color} mb-2`} />
+                <h2 className="text-2xl font-semibold">{section.category}</h2>
+                <p className="text-sm text-muted-foreground">{section.tagline}</p>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {section.items.map((item, i) => (
+                <motion.div
+                  key={item.name}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08, duration: 0.5 }}
+                >
+                  <Link
+                    to={item.href}
+                    className="group flex flex-col h-full bg-card border border-border rounded-sm overflow-hidden hover:shadow-lg hover:border-primary/30 transition-all cursor-pointer"
+                  >
+                    <div className="aspect-[16/7] overflow-hidden">
+                      <img src={item.img} alt={item.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    </div>
+                    <div className="p-5 flex flex-col flex-1">
+                      <div className={`inline-flex w-10 h-10 rounded-sm ${item.bg} ${item.color} items-center justify-center mb-3`}>
+                        {item.icon}
+                      </div>
+                      <h3 className="font-semibold text-base mb-1">{item.name}</h3>
+                      <p className="text-sm text-muted-foreground mb-4 flex-1">{item.desc}</p>
+                      <span className={`inline-flex items-center gap-1 text-sm font-medium ${item.color}`}>
+                        Learn more <ChevronRight className="w-3 h-3" />
+                      </span>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        ))}
+
+        {/* CTA */}
+        <div className="bg-gradient-to-r from-primary to-[#7928ca] rounded-sm p-8 md:p-12 text-white text-center">
+          <h2 className="text-2xl md:text-3xl font-semibold mb-3">Ready to get started?</h2>
+          <p className="text-white/75 mb-6 max-w-md mx-auto text-sm">
+            Start with GagaCloud free tier — $200 in credits, 55+ free services for 12 months.
+          </p>
+          <Link to="/products/cloud" className="inline-flex items-center gap-2 px-8 py-3 bg-white text-primary font-semibold rounded-sm hover:bg-white/90 transition-colors cursor-pointer">
+            Start free <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}

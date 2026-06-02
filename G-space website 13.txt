@@ -1,0 +1,156 @@
+import { motion } from "motion/react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+
+const apps = [
+  {
+    name: "GeGe Wallet",
+    tagline: "Smart Personal Finance & Budget Tracker",
+    category: "Finance · Bangladesh",
+    badge: "Live",
+    desc: "GeGe Wallet is a smart personal finance and budget tracker built specifically for Bangladesh. Track your daily spending, categorize expenses, set monthly budgets, and visualize your financial health — all in BDT. Designed for everyday Bangladeshi users who want control over their money without complexity.",
+    features: ["Expense tracking in BDT", "Budget planning & alerts", "Spending categories", "Financial dashboard"],
+    href: "https://gege-wallet.firebaseapp.com/",
+    emoji: "💳",
+    bg: "linear-gradient(135deg, #0a4f1e 0%, #00c23e 100%)",
+    accentColor: "#00c23e",
+  },
+  {
+    name: "GhumNai",
+    tagline: "Night Delivery Marketplace · Dhaka",
+    category: "Marketplace · Bangladesh",
+    badge: "Live",
+    desc: "GhumNai is Dhaka's night delivery marketplace — open 24/7 when everything else is closed. Browse local sellers, pin your exact GPS location on a live map, and get food, drinks, and essentials delivered in 20–40 minutes. Cash on delivery, no app required. Built for the night owls of Dhaka.",
+    features: ["Live GPS order tracking", "24/7 night marketplace", "Local Dhaka sellers", "Cash on delivery · ৳ BDT"],
+    href: "https://ghumnai.firebaseapp.com/",
+    emoji: "🌙",
+    bg: "linear-gradient(135deg, #0d1b3e 0%, #1e40af 100%)",
+    accentColor: "#3b82f6",
+  },
+  {
+    name: "Ouma Ge Org",
+    tagline: "Global Education & Business Ecosystem",
+    category: "Education · Business · Consulting",
+    badge: "Live",
+    desc: "Ouma Ge Organization is a multi-faceted global ecosystem bridging education and business across borders. Founded by Nanjing University graduate Ouma Ge, it helps international students win full CSC scholarships to China's top universities and assists businesses in navigating China market entry, trade facilitation, and B2B advisory across 20+ countries.",
+    features: ["CSC Scholarship guidance", "China market entry consulting", "B2B trade facilitation", "20+ countries · 4 languages"],
+    href: "https://oumage99.firebaseapp.com/",
+    emoji: "🎓",
+    bg: "linear-gradient(135deg, #3b0764 0%, #7c3aed 100%)",
+    accentColor: "#a855f7",
+  },
+  {
+    name: "GagaChat",
+    tagline: "Real-Time AI-Powered Messaging Platform",
+    category: "Messaging · AI · Collaboration",
+    badge: "Live",
+    desc: "GagaChat is a real-time AI-powered chat platform built for individuals and teams. Enjoy instant messaging, smart AI reply suggestions, group channels, and seamless file sharing — all in a clean, fast interface. Connect, collaborate, and converse with the power of AI built into every conversation.",
+    features: ["Real-time messaging", "AI reply assistant", "Group channels", "File & media sharing"],
+    href: "https://gagachat-app.firebaseapp.com/",
+    emoji: "💬",
+    bg: "linear-gradient(135deg, #0c3547 0%, #0891b2 100%)",
+    accentColor: "#0891b2",
+  },
+];
+
+export default function AppsPage() {
+  return (
+    <div>
+      {/* Hero */}
+      <section className="relative bg-gradient-to-br from-[#062b6e] to-[#003d0c] py-20 overflow-hidden">
+        <div className="absolute inset-0 opacity-10"
+          style={{ backgroundImage: "radial-gradient(circle at 20% 50%, #00c23e 0%, transparent 50%), radial-gradient(circle at 80% 20%, #7c3aed 0%, transparent 50%)" }}
+        />
+        <div className="relative max-w-[1400px] mx-auto px-4 text-center text-white">
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-4">From our ecosystem</p>
+            <h1 className="text-4xl md:text-5xl font-semibold text-balance mb-5">
+              Apps built by GagaSpace
+            </h1>
+            <p className="text-white/60 max-w-xl mx-auto text-base">
+              Real products live in the wild — from fintech in Bangladesh to global education consulting. Built on GagaCloud infrastructure.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* App cards */}
+      <section className="max-w-[1400px] mx-auto px-4 py-16 space-y-10">
+        {apps.map((app, i) => (
+          <motion.div
+            key={app.name}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.1, duration: 0.6 }}
+            className="border border-border rounded-sm overflow-hidden bg-card flex flex-col md:flex-row"
+          >
+            {/* Visual panel */}
+            <div
+              className="md:w-64 shrink-0 flex items-center justify-center py-16 md:py-0"
+              style={{ background: app.bg }}
+            >
+              <div className="text-center">
+                <div className="text-6xl mb-3">{app.emoji}</div>
+                <p className="text-white/60 text-xs font-bold uppercase tracking-widest">{app.category}</p>
+              </div>
+            </div>
+
+            {/* Content */}
+            <div className="flex-1 p-8 flex flex-col justify-between gap-6">
+              <div>
+                <div className="flex items-start justify-between gap-4 mb-2 flex-wrap">
+                  <div>
+                    <h2 className="text-xl font-semibold">{app.name}</h2>
+                    <p className="text-sm text-muted-foreground">{app.tagline}</p>
+                  </div>
+                  <span
+                    className="shrink-0 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-sm"
+                    style={{ color: app.accentColor, background: `${app.accentColor}18` }}
+                  >
+                    {app.badge}
+                  </span>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed mt-4 max-w-2xl">{app.desc}</p>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 flex-wrap">
+                {/* Features */}
+                <ul className="flex flex-wrap gap-2">
+                  {app.features.map((f) => (
+                    <li
+                      key={f}
+                      className="text-xs font-medium px-2.5 py-1 rounded-sm border border-border text-muted-foreground"
+                    >
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* CTA */}
+                <a
+                  href={app.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-bold rounded-sm text-white transition-all hover:opacity-90 cursor-pointer shrink-0"
+                  style={{ background: app.accentColor }}
+                >
+                  Launch app <ArrowUpRight className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+          </motion.div>
+        ))}
+      </section>
+
+      {/* Bottom note */}
+      <section className="border-t border-border py-12 bg-muted">
+        <div className="max-w-[1400px] mx-auto px-4 text-center">
+          <ExternalLink className="w-6 h-6 text-muted-foreground/40 mx-auto mb-3" />
+          <p className="text-sm text-muted-foreground">
+            All apps open in a new tab. Built and hosted independently on Firebase.
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}

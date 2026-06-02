@@ -1,0 +1,176 @@
+import { Link } from "react-router-dom";
+import { motion } from "motion/react";
+import { ArrowRight, CheckCircle2, Cloud, Database, Globe, Lock, Server, Zap } from "lucide-react";
+
+const services = [
+  { name: "Compute", icon: <Server className="w-5 h-5" />, desc: "Virtual machines, containers, and serverless" },
+  { name: "Storage", icon: <Database className="w-5 h-5" />, desc: "Object storage, file shares, and archiving" },
+  { name: "Networking", icon: <Globe className="w-5 h-5" />, desc: "CDN, load balancing, and VPN services" },
+  { name: "AI & ML", icon: <Zap className="w-5 h-5" />, desc: "Pre-built AI models and ML pipelines" },
+  { name: "Security", icon: <Lock className="w-5 h-5" />, desc: "Identity, access, and threat protection" },
+  { name: "Databases", icon: <Cloud className="w-5 h-5" />, desc: "Managed SQL, NoSQL, and cache services" },
+];
+
+const plans = [
+  {
+    name: "Starter",
+    price: "$0",
+    period: "12 months",
+    desc: "Perfect for developers and small projects.",
+    features: ["$200 free credits", "55+ free services", "5 GB storage", "Community support", "Pay-as-you-go after trial"],
+    cta: "Start free",
+    href: "/signup",
+    highlighted: false,
+  },
+  {
+    name: "Business",
+    price: "$149",
+    period: "/month",
+    desc: "For growing teams and production workloads.",
+    features: ["Everything in Starter", "99.99% SLA uptime", "10 TB storage included", "24/7 technical support", "Advanced security & compliance"],
+    cta: "Start trial",
+    href: "/signup/business",
+    highlighted: true,
+  },
+  {
+    name: "Enterprise",
+    price: "Custom",
+    period: "",
+    desc: "For large organizations with complex needs.",
+    features: ["Everything in Business", "Dedicated infrastructure", "Unlimited storage", "Dedicated account manager", "Custom SLA & compliance"],
+    cta: "Contact sales",
+    href: "/contact",
+    highlighted: false,
+  },
+];
+
+export default function CloudPage() {
+  return (
+    <div>
+      {/* Hero */}
+      <section className="relative bg-gradient-to-br from-[#062b6e] via-[#0050d8] to-[#0078d4] py-24">
+        <img
+          src="https://images.unsplash.com/photo-1667984390538-3dea7a3fe33d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=1200"
+          alt="Cloud"
+          className="absolute inset-0 w-full h-full object-cover opacity-20"
+        />
+        <div className="relative max-w-[1400px] mx-auto px-4 text-center text-white">
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+            <p className="text-xs font-bold uppercase tracking-widest text-blue-200 mb-3">GagaCloud Platform</p>
+            <h1 className="text-4xl md:text-6xl font-semibold text-balance mb-5 leading-tight">
+              The cloud built for innovation
+            </h1>
+            <p className="text-white/70 max-w-xl mx-auto text-base md:text-lg mb-8">
+              100+ cloud services across 60+ global regions. Enterprise security, massive scale, AI-first infrastructure.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link to="/signup" className="px-8 py-3 bg-white text-[#0050d8] font-semibold rounded-sm hover:bg-white/90 transition-colors cursor-pointer">
+                Start free — $200 credit
+              </Link>
+              <Link to="/contact" className="px-8 py-3 border border-white/30 text-white font-medium rounded-sm hover:bg-white/10 transition-colors cursor-pointer">
+                Talk to an expert
+              </Link>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="max-w-[1400px] mx-auto px-4 py-16">
+        <h2 className="text-2xl font-semibold mb-8 text-center">100+ services for every need</h2>
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          {services.map((svc, i) => (
+            <motion.div
+              key={svc.name}
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.08, duration: 0.4 }}
+              className="bg-card border border-border rounded-sm p-5 text-center hover:border-primary/50 hover:shadow-sm transition-all cursor-default"
+            >
+              <div className="w-10 h-10 rounded-sm bg-primary/10 text-primary flex items-center justify-center mx-auto mb-3">
+                {svc.icon}
+              </div>
+              <h3 className="font-semibold text-sm mb-1">{svc.name}</h3>
+              <p className="text-xs text-muted-foreground">{svc.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Image + text */}
+      <section className="bg-muted py-16">
+        <div className="max-w-[1400px] mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+          <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+            <img
+              src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&w=800"
+              alt="Data center"
+              className="rounded-sm w-full object-cover shadow-xl"
+            />
+          </motion.div>
+          <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
+            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Global Infrastructure</p>
+            <h2 className="text-3xl font-semibold mb-4">60+ regions. 99.99% uptime.</h2>
+            <p className="text-muted-foreground mb-6 text-sm leading-relaxed">
+              GagaCloud's global network of data centers ensures your workloads run close to your users — with redundant connectivity, automatic failover, and military-grade physical security.
+            </p>
+            <ul className="space-y-3 mb-8">
+              {["Geo-redundant storage by default", "Automatic scaling with zero downtime", "ISO 27001 & SOC 2 Type II certified", "GDPR, HIPAA, and PCI DSS compliant"].map((f) => (
+                <li key={f} className="flex items-center gap-2 text-sm">
+                  <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <Link to="/signup" className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-medium rounded-sm hover:bg-primary/90 transition-colors cursor-pointer">
+              Explore GagaCloud <ArrowRight className="w-4 h-4" />
+            </Link>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Pricing */}
+      <section className="max-w-[1400px] mx-auto px-4 py-16">
+        <div className="text-center mb-10">
+          <h2 className="text-3xl font-semibold mb-3">Simple, transparent pricing</h2>
+          <p className="text-muted-foreground text-sm">Start free. Scale as you grow. No surprise bills.</p>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          {plans.map((plan, i) => (
+            <motion.div
+              key={plan.name}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+              className={`rounded-sm border p-6 flex flex-col ${plan.highlighted ? "border-primary shadow-lg ring-2 ring-primary/20" : "border-border"}`}
+            >
+              {plan.highlighted && (
+                <span className="text-xs font-bold uppercase tracking-wide text-primary-foreground bg-primary px-2 py-0.5 rounded-sm self-start mb-3">Most popular</span>
+              )}
+              <h3 className="text-xl font-semibold mb-1">{plan.name}</h3>
+              <div className="flex items-end gap-1 mb-1">
+                <span className="text-3xl font-bold">{plan.price}</span>
+                <span className="text-muted-foreground text-sm pb-1">{plan.period}</span>
+              </div>
+              <p className="text-sm text-muted-foreground mb-6">{plan.desc}</p>
+              <ul className="space-y-2 mb-8 flex-1">
+                {plan.features.map((f) => (
+                  <li key={f} className="flex items-center gap-2 text-sm">
+                    <CheckCircle2 className="w-4 h-4 text-primary shrink-0" />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                to={plan.href}
+                className={`text-center px-6 py-2.5 rounded-sm font-medium text-sm transition-colors cursor-pointer ${plan.highlighted ? "bg-primary text-white hover:bg-primary/90" : "border border-border hover:bg-accent"}`}
+              >
+                {plan.cta}
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

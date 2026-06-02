@@ -1,0 +1,55 @@
+import { Link, useSearchParams } from "react-router-dom";
+import { Search } from "lucide-react";
+
+const mockResults = [
+  { title: "GagaAI Copilot - AI for everyone", href: "/products/ai", desc: "Your AI assistant integrated across GagaSpace products." },
+  { title: "GagaCloud - Cloud platform", href: "/products/cloud", desc: "Enterprise cloud with 100+ services and 60+ regions." },
+  { title: "GagaOffice 365 - Productivity suite", href: "/products/office", desc: "Word, Excel, PowerPoint, and more — now with AI." },
+  { title: "GagaGaming - Game Pass", href: "/products/gaming", desc: "Hundreds of games. Cloud gaming. All in one subscription." },
+  { title: "About GagaSpace", href: "/about", desc: "Learn about our mission, leadership, and values." },
+];
+
+export default function SearchPage() {
+  const [searchParams] = useSearchParams();
+  const query = searchParams.get("q") ?? "";
+
+  const filtered = query
+    ? mockResults.filter((r) =>
+        r.title.toLowerCase().includes(query.toLowerCase()) ||
+        r.desc.toLowerCase().includes(query.toLowerCase())
+      )
+    : mockResults;
+
+  return (
+    <div className="max-w-3xl mx-auto px-4 py-12">
+      <div className="flex items-center gap-3 mb-8">
+        <Search className="w-5 h-5 text-muted-foreground" />
+        <h1 className="text-2xl font-semibold">
+          {query ? `Search results for "${query}"` : "Search GagaSpace"}
+        </h1>
+      </div>
+
+      <p className="text-sm text-muted-foreground mb-6">{filtered.length} results</p>
+
+      <div className="space-y-4">
+        {filtered.map((result) => (
+          <Link
+            key={result.href}
+            to={result.href}
+            className="block p-5 border border-border rounded-sm hover:border-primary/50 hover:bg-accent/50 transition-all group cursor-pointer"
+          >
+            <h2 className="font-semibold text-base text-primary group-hover:underline mb-1">{result.title}</h2>
+            <p className="text-xs text-muted-foreground mb-1">{`https://gagaspace.com${result.href}`}</p>
+            <p className="text-sm text-foreground/80">{result.desc}</p>
+          </Link>
+        ))}
+        {filtered.length === 0 && (
+          <div className="text-center py-12 text-muted-foreground">
+            <Search className="w-10 h-10 mx-auto mb-3 opacity-30" />
+            <p>No results found for {`"${query}"`}</p>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
